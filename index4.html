@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Product Catalog</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#0077cc;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    margin-top:10px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+.hero{
+    text-align:center;
+    padding:40px;
+    background:white;
+}
+
+.hero h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.search{
+    text-align:center;
+    margin:20px;
+}
+
+.search input{
+    width:300px;
+    padding:10px;
+    border:2px solid #0077cc;
+    border-radius:5px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+    text-align:center;
+    padding:20px;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card h2{
+    margin:10px 0;
+}
+
+.card p{
+    color:green;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    background:#0077cc;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin-top:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+.about{
+    background:white;
+    padding:40px;
+    text-align:center;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+}
+
+#cart{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:red;
+    color:white;
+    padding:10px 15px;
+    border-radius:50px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="cart">
+🛒 Cart :
+<span id="count">0</span>
+</div>
+
+<header>
+
+<h1>🛒 E-Commerce Product Catalog</h1>
+
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Welcome to Our Online Store</h2>
+
+<p>Find the best gadgets at the best prices.</p>
+
+</section>
+
+<div class="search">
+
+<input
+type="text"
+id="search"
+placeholder="Search Products..."
+onkeyup="searchProduct()">
+
+</div>
+
+<section class="products" id="products">
+
+<div class="card">
+
+<img src="https://picsum.photos/300?1">
+
+<h2>Laptop</h2>
+
+<p>₹65,000</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/300?2">
+
+<h2>Smart Phone</h2>
+
+<p>₹35,000</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/300?3">
+
+<h2>Smart Watch</h2>
+
+<p>₹8,000</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/300?4">
+
+<h2>Headphones</h2>
+
+<p>₹2,500</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/300?5">
+
+<h2>Bluetooth Speaker</h2>
+
+<p>₹3,500</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/300?6">
+
+<h2>Gaming Mouse</h2>
+
+<p>₹1,200</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h1>About Us</h1>
+
+<p>
+
+This project demonstrates a responsive E-Commerce Product Catalog
+built using HTML, CSS, and JavaScript.
+
+Features included:
+
+✔ Responsive Design
+
+✔ Product Search
+
+✔ Add to Cart
+
+✔ Navigation
+
+✔ Modern UI
+
+✔ Single Page Website
+
+</p>
+
+</section>
+
+<footer>
+
+<h3>© 2026 E-Commerce Store</h3>
+
+</footer>
+
+<script>
+
+let cart=0;
+
+function addCart(){
+
+cart++;
+
+document.getElementById("count").innerHTML=cart;
+
+alert("Product Added Successfully!");
+
+}
+
+function searchProduct(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let cards=document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+
+let title=cards[i].getElementsByTagName("h2")[0].innerHTML.toLowerCase();
+
+if(title.indexOf(input)>-1){
+
+cards[i].style.display="block";
+
+}
+
+else{
+
+cards[i].style.display="none";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
